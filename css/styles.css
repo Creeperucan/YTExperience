@@ -12,7 +12,7 @@
   background: rgba(20, 20, 20, 0.88);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 24px;
+  border-radius: 12px;
   cursor: pointer;
   font-family: "YouTube Sans", Roboto, sans-serif;
   font-size: 13px;
@@ -22,13 +22,17 @@
   transition: background 0.15s ease, transform 0.15s ease;
 }
 
+#rr-btn.rr-text {
+  border-radius: 999px;
+}
+
 #rr-btn:hover {
   background: rgba(210, 40, 40, 0.92);
   transform: translateY(-2px);
 }
 
 #rr-btn.rr-on:hover {
-  background: rgba(25, 170, 70, 0.95);
+  background: rgba(124, 58, 237, 0.95);
 }
 
 #rr-btn .rr-icon {
@@ -40,4 +44,33 @@
 html,
 body {
   overflow-x: hidden !important;
+}
+
+/* Comments below the video */
+html.rr-hide-comments ytd-comments,
+html.rr-hide-comments ytd-watch-flexy #comments {
+  display: none !important;
+}
+
+/* Shorts */
+html.rr-hide-shorts ytd-reel-shelf-renderer,
+html.rr-hide-shorts ytd-rich-shelf-renderer[is-shorts],
+html.rr-hide-shorts ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html.rr-hide-shorts ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model),
+html.rr-hide-shorts grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+html.rr-hide-shorts yt-section-header-view-model:has(+ * ytm-shorts-lockup-view-model),
+html.rr-hide-shorts ytm-shorts-lockup-view-model,
+html.rr-hide-shorts ytm-shorts-lockup-view-model-v2,
+html.rr-hide-shorts ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html.rr-hide-shorts ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html.rr-hide-shorts ytd-video-renderer:has(a[href^="/shorts/"]),
+html.rr-hide-shorts ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+html.rr-hide-shorts ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+html.rr-hide-shorts ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+html.rr-hide-shorts yt-lockup-view-model:has(a[href^="/shorts/"]),
+html.rr-hide-shorts ytd-reel-item-renderer,
+html.rr-hide-shorts yt-tab-shape[tab-title="Shorts"],
+html.rr-hide-shorts yt-chip-cloud-chip-renderer:has(a[href="/feed/shorts"]),
+html.rr-hide-shorts ytd-search-filter-renderer:has(a[href*="shorts"]) {
+  display: none !important;
 }

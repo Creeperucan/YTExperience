@@ -1,0 +1,86 @@
+{
+  "extensionName": {
+    "message": "YTExperience",
+    "description": "Name of the extension"
+  },
+  "extensionDescription": {
+    "message": "आपके YouTube अनुभव को बेहतर बनाता है: सुझाए गए वीडियो, टिप्पणियाँ और Shorts छिपाएँ।",
+    "description": "Description of the extension"
+  },
+  "btnHide": {
+    "message": "सुझाव छिपाएँ",
+    "description": "Button label when recommendations are visible"
+  },
+  "btnShow": {
+    "message": "सुझाव दिखाएँ",
+    "description": "Button label when recommendations are hidden"
+  },
+  "settingsTitle": {
+    "message": "सेटिंग",
+    "description": "Popup heading"
+  },
+  "settingsFeatures": {
+    "message": "सुविधाएँ",
+    "description": "Settings group heading"
+  },
+  "settingsButtonText": {
+    "message": "सुझाव बटन का टेक्स्ट",
+    "description": "Recommendation button text setting label"
+  },
+  "settingsButtonTextDescription": {
+    "message": "दृश्यता आइकन के बगल में टेक्स्ट दिखाएँ",
+    "description": "Recommendation button text setting description"
+  },
+  "settingsComments": {
+    "message": "YouTube टिप्पणियाँ",
+    "description": "Comments visibility setting label"
+  },
+  "settingsCommentsDescription": {
+    "message": "वीडियो पर टिप्पणियाँ छिपाएँ",
+    "description": "Comments visibility setting description"
+  },
+  "settingsShorts": {
+    "message": "YouTube Shorts",
+    "description": "Shorts setting label"
+  },
+  "settingsShortsDescription": {
+    "message": "Shorts शेल्फ़, मेनू प्रविष्टियाँ, टैब और वीडियो हटाएँ",
+    "description": "Shorts setting description"
+  },
+  "settingsAppearance": {
+    "message": "रूप-रंग",
+    "description": "Appearance setting group heading"
+  },
+  "settingsTheme": {
+    "message": "रंग थीम",
+    "description": "Theme setting label"
+  },
+  "settingsLight": {
+    "message": "हल्का",
+    "description": "Light theme option"
+  },
+  "settingsDark": {
+    "message": "गहरा",
+    "description": "Dark theme option"
+  },
+  "updateAvailable": {
+    "message": "अपडेट उपलब्ध है (v$1)।",
+    "description": "Update status when a newer release exists"
+  },
+  "updateNotificationTitle": {
+    "message": "YTExperience अपडेट उपलब्ध है",
+    "description": "Notification title"
+  },
+  "updateNotificationMessage": {
+    "message": "संस्करण $1 उपलब्ध है। रिलीज़ देखने के लिए क्लिक करें।",
+    "description": "Notification body"
+  },
+  "footerVersion": {
+    "message": "संस्करण $1",
+    "description": "Footer version label"
+  },
+  "settingsLanguage": {
+    "message": "भाषा",
+    "description": "Language setting label"
+  }
+}

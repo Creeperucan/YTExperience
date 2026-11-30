@@ -1,0 +1,86 @@
+{
+  "extensionName": {
+    "message": "YTExperience",
+    "description": "Name of the extension"
+  },
+  "extensionDescription": {
+    "message": "YouTubeの体験を向上します。おすすめ動画、コメント、ショートを非表示にできます。",
+    "description": "Description of the extension"
+  },
+  "btnHide": {
+    "message": "おすすめを非表示",
+    "description": "Button label when recommendations are visible"
+  },
+  "btnShow": {
+    "message": "おすすめを表示",
+    "description": "Button label when recommendations are hidden"
+  },
+  "settingsTitle": {
+    "message": "設定",
+    "description": "Popup heading"
+  },
+  "settingsFeatures": {
+    "message": "機能",
+    "description": "Settings group heading"
+  },
+  "settingsButtonText": {
+    "message": "おすすめボタンのテキスト",
+    "description": "Recommendation button text setting label"
+  },
+  "settingsButtonTextDescription": {
+    "message": "表示切替アイコンの横にテキストを表示",
+    "description": "Recommendation button text setting description"
+  },
+  "settingsComments": {
+    "message": "YouTubeコメント",
+    "description": "Comments visibility setting label"
+  },
+  "settingsCommentsDescription": {
+    "message": "動画のコメントを非表示にする",
+    "description": "Comments visibility setting description"
+  },
+  "settingsShorts": {
+    "message": "YouTubeショート",
+    "description": "Shorts setting label"
+  },
+  "settingsShortsDescription": {
+    "message": "ショートの棚、メニュー項目、タブ、動画を削除",
+    "description": "Shorts setting description"
+  },
+  "settingsAppearance": {
+    "message": "外観",
+    "description": "Appearance setting group heading"
+  },
+  "settingsTheme": {
+    "message": "カラーテーマ",
+    "description": "Theme setting label"
+  },
+  "settingsLight": {
+    "message": "ライト",
+    "description": "Light theme option"
+  },
+  "settingsDark": {
+    "message": "ダーク",
+    "description": "Dark theme option"
+  },
+  "updateAvailable": {
+    "message": "アップデートがあります (v$1)。",
+    "description": "Update status when a newer release exists"
+  },
+  "updateNotificationTitle": {
+    "message": "YTExperienceのアップデートがあります",
+    "description": "Notification title"
+  },
+  "updateNotificationMessage": {
+    "message": "バージョン $1 が利用可能です。クリックしてリリースを表示します。",
+    "description": "Notification body"
+  },
+  "footerVersion": {
+    "message": "バージョン $1",
+    "description": "Footer version label"
+  },
+  "settingsLanguage": {
+    "message": "言語",
+    "description": "Language setting label"
+  }
+}

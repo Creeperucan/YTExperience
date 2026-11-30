@@ -1,10 +1,14 @@
 (() => {
   const STORAGE_KEY = 'rr_hidden_globally';
   const BUTTON_TEXT_KEY = 'rr_show_button_text';
-  
+  const COMMENTS_HIDDEN_KEY = 'rr_hide_comments';
+  const SHORTS_HIDDEN_KEY = 'rr_hide_shorts';
+
   let observer = null;
   let cachedHidden = false;
   let showButtonText = true;
+  let hideComments = false;
+  let hideShorts = false;
   let debounceTimer = null;
 
   function isContextValid() {
@@ -26,7 +30,7 @@
 
   function i18n(key) {
     try { 
-      return chrome.i18n.getMessage(key) || key; 
+      return RRI18n.t(key, key); 
     } catch { 
       return key; 
     }
@@ -39,11 +43,14 @@
     }
 
     try {
-      chrome.storage.local.get([STORAGE_KEY, BUTTON_TEXT_KEY], (r) => {
+      chrome.storage.local.get([STORAGE_KEY, BUTTON_TEXT_KEY, COMMENTS_HIDDEN_KEY, SHORTS_HIDDEN_KEY], (r) => {
         if (chrome.runtime.lastError) return;
 
         cachedHidden = !!r[STORAGE_KEY];
         showButtonText = r[BUTTON_TEXT_KEY] !== false;
+        hideComments = r[COMMENTS_HIDDEN_KEY] === true;
+        hideShorts = r[SHORTS_HIDDEN_KEY] === true;
+        applyPageFlags();
         cb(cachedHidden);
       });
 
@@ -92,10 +99,20 @@
     }
   }
 
-  function refreshBadges() {
-    if (window.RecommendedRemoverBadges) {
-      window.RecommendedRemoverBadges.refresh();
-    }
+  // Comments and Shorts are hidden by CSS classes on <html> (see css/styles.css).
+  function applyPageFlags() {
+    const root = document.documentElement;
+    root.classList.toggle('rr-hide-comments', hideComments);
+    root.classList.toggle('rr-hide-shorts', hideShorts);
+    redirectShorts();
+  }
+
+  // Open a Shorts link as a normal video instead.
+  function redirectShorts() {
+    if (!hideShorts) return;
+
+    const match = location.pathname.match(/^\/shorts\/([\w-]+)/);
+    if (match) location.replace('/watch?v=' + match[1]);
   }
 
   function isFullscreen() {
@@ -107,6 +124,7 @@
     if (!btn) return;
 
     btn.classList.toggle('rr-on', !hidden);
+    btn.classList.toggle('rr-text', showButtonText);
     const label = hidden ? i18n('btnShow') : i18n('btnHide');
 
     const text = btn.querySelector('span');
@@ -176,7 +194,6 @@
       lastUrl = location.href;
       clearTimeout(debounceTimer);
       debounceTimer = setTimeout(run, 900);
-      refreshBadges();
       return;
     }
 
@@ -215,9 +232,28 @@
     if (changes[BUTTON_TEXT_KEY]) {
       showButtonText = changes[BUTTON_TEXT_KEY].newValue !== false;
     }
+    if (changes[RRI18n.LANGUAGE_KEY]) RRI18n.init().then(() => updateBtn(cachedHidden));
+    if (changes[COMMENTS_HIDDEN_KEY]) hideComments = changes[COMMENTS_HIDDEN_KEY].newValue === true;
+    if (changes[SHORTS_HIDDEN_KEY]) hideShorts = changes[SHORTS_HIDDEN_KEY].newValue === true;
+    if (changes[COMMENTS_HIDDEN_KEY] || changes[SHORTS_HIDDEN_KEY]) applyPageFlags();
     if (changes[STORAGE_KEY] || changes[BUTTON_TEXT_KEY]) updateBtn(cachedHidden);
   });
 
+  function initFlags() {
+    if (!isContextValid()) return;
+    try {
+      chrome.storage.local.get([COMMENTS_HIDDEN_KEY, SHORTS_HIDDEN_KEY], (r) => {
+        if (chrome.runtime.lastError) return;
+        hideComments = r[COMMENTS_HIDDEN_KEY] === true;
+        hideShorts = r[SHORTS_HIDDEN_KEY] === true;
+        applyPageFlags();
+      });
+    } catch {}
+  }
+
+  initFlags();
+  RRI18n.init().then(() => updateBtn(cachedHidden));
+  document.addEventListener('yt-navigate-finish', redirectShorts);
+
   setTimeout(run, 1200);
-  setTimeout(refreshBadges, 1200);
 })();

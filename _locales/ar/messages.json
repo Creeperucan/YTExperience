@@ -1,0 +1,86 @@
+{
+  "extensionName": {
+    "message": "YTExperience",
+    "description": "Name of the extension"
+  },
+  "extensionDescription": {
+    "message": "يحسّن تجربتك على يوتيوب: أخفِ الفيديوهات المقترحة والتعليقات وShorts.",
+    "description": "Description of the extension"
+  },
+  "btnHide": {
+    "message": "إخفاء المقترحات",
+    "description": "Button label when recommendations are visible"
+  },
+  "btnShow": {
+    "message": "إظهار المقترحات",
+    "description": "Button label when recommendations are hidden"
+  },
+  "settingsTitle": {
+    "message": "الإعدادات",
+    "description": "Popup heading"
+  },
+  "settingsFeatures": {
+    "message": "الميزات",
+    "description": "Settings group heading"
+  },
+  "settingsButtonText": {
+    "message": "نص زر المقترحات",
+    "description": "Recommendation button text setting label"
+  },
+  "settingsButtonTextDescription": {
+    "message": "إظهار نص بجانب أيقونة الرؤية",
+    "description": "Recommendation button text setting description"
+  },
+  "settingsComments": {
+    "message": "تعليقات يوتيوب",
+    "description": "Comments visibility setting label"
+  },
+  "settingsCommentsDescription": {
+    "message": "إخفاء التعليقات على الفيديوهات",
+    "description": "Comments visibility setting description"
+  },
+  "settingsShorts": {
+    "message": "YouTube Shorts",
+    "description": "Shorts setting label"
+  },
+  "settingsShortsDescription": {
+    "message": "إزالة أقسام Shorts وعناصر القائمة وعلامات التبويب والفيديوهات",
+    "description": "Shorts setting description"
+  },
+  "settingsAppearance": {
+    "message": "المظهر",
+    "description": "Appearance setting group heading"
+  },
+  "settingsTheme": {
+    "message": "نمط الألوان",
+    "description": "Theme setting label"
+  },
+  "settingsLight": {
+    "message": "فاتح",
+    "description": "Light theme option"
+  },
+  "settingsDark": {
+    "message": "داكن",
+    "description": "Dark theme option"
+  },
+  "updateAvailable": {
+    "message": "يتوفر تحديث (v$1).",
+    "description": "Update status when a newer release exists"
+  },
+  "updateNotificationTitle": {
+    "message": "يتوفر تحديث لـ YTExperience",
+    "description": "Notification title"
+  },
+  "updateNotificationMessage": {
+    "message": "الإصدار $1 متاح. انقر لعرض الإصدار.",
+    "description": "Notification body"
+  },
+  "footerVersion": {
+    "message": "الإصدار $1",
+    "description": "Footer version label"
+  },
+  "settingsLanguage": {
+    "message": "اللغة",
+    "description": "Language setting label"
+  }
+}

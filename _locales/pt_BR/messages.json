@@ -1,0 +1,86 @@
+{
+  "extensionName": {
+    "message": "YTExperience",
+    "description": "Name of the extension"
+  },
+  "extensionDescription": {
+    "message": "Melhora sua experiência no YouTube: oculte vídeos recomendados, comentários e Shorts.",
+    "description": "Description of the extension"
+  },
+  "btnHide": {
+    "message": "Ocultar recomendações",
+    "description": "Button label when recommendations are visible"
+  },
+  "btnShow": {
+    "message": "Mostrar recomendações",
+    "description": "Button label when recommendations are hidden"
+  },
+  "settingsTitle": {
+    "message": "Configurações",
+    "description": "Popup heading"
+  },
+  "settingsFeatures": {
+    "message": "Recursos",
+    "description": "Settings group heading"
+  },
+  "settingsButtonText": {
+    "message": "Texto do botão de recomendações",
+    "description": "Recommendation button text setting label"
+  },
+  "settingsButtonTextDescription": {
+    "message": "Mostrar texto ao lado do ícone de visibilidade",
+    "description": "Recommendation button text setting description"
+  },
+  "settingsComments": {
+    "message": "Comentários do YouTube",
+    "description": "Comments visibility setting label"
+  },
+  "settingsCommentsDescription": {
+    "message": "Ocultar comentários nos vídeos",
+    "description": "Comments visibility setting description"
+  },
+  "settingsShorts": {
+    "message": "YouTube Shorts",
+    "description": "Shorts setting label"
+  },
+  "settingsShortsDescription": {
+    "message": "Remover prateleiras, itens de menu, abas e vídeos do Shorts",
+    "description": "Shorts setting description"
+  },
+  "settingsAppearance": {
+    "message": "Aparência",
+    "description": "Appearance setting group heading"
+  },
+  "settingsTheme": {
+    "message": "Tema de cores",
+    "description": "Theme setting label"
+  },
+  "settingsLight": {
+    "message": "Claro",
+    "description": "Light theme option"
+  },
+  "settingsDark": {
+    "message": "Escuro",
+    "description": "Dark theme option"
+  },
+  "updateAvailable": {
+    "message": "Atualização disponível (v$1).",
+    "description": "Update status when a newer release exists"
+  },
+  "updateNotificationTitle": {
+    "message": "Atualização do YTExperience disponível",
+    "description": "Notification title"
+  },
+  "updateNotificationMessage": {
+    "message": "A versão $1 está disponível. Clique para ver a versão.",
+    "description": "Notification body"
+  },
+  "footerVersion": {
+    "message": "Versão $1",
+    "description": "Footer version label"
+  },
+  "settingsLanguage": {
+    "message": "Idioma",
+    "description": "Language setting label"
+  }
+}

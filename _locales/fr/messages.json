@@ -1,0 +1,86 @@
+{
+  "extensionName": {
+    "message": "YTExperience",
+    "description": "Name of the extension"
+  },
+  "extensionDescription": {
+    "message": "Améliore votre expérience YouTube : masquez les vidéos recommandées, les commentaires et les Shorts.",
+    "description": "Description of the extension"
+  },
+  "btnHide": {
+    "message": "Masquer les recommandations",
+    "description": "Button label when recommendations are visible"
+  },
+  "btnShow": {
+    "message": "Afficher les recommandations",
+    "description": "Button label when recommendations are hidden"
+  },
+  "settingsTitle": {
+    "message": "Paramètres",
+    "description": "Popup heading"
+  },
+  "settingsFeatures": {
+    "message": "Fonctionnalités",
+    "description": "Settings group heading"
+  },
+  "settingsButtonText": {
+    "message": "Texte du bouton des recommandations",
+    "description": "Recommendation button text setting label"
+  },
+  "settingsButtonTextDescription": {
+    "message": "Afficher du texte à côté de l'icône de visibilité",
+    "description": "Recommendation button text setting description"
+  },
+  "settingsComments": {
+    "message": "Commentaires YouTube",
+    "description": "Comments visibility setting label"
+  },
+  "settingsCommentsDescription": {
+    "message": "Masquer les commentaires sous les vidéos",
+    "description": "Comments visibility setting description"
+  },
+  "settingsShorts": {
+    "message": "YouTube Shorts",
+    "description": "Shorts setting label"
+  },
+  "settingsShortsDescription": {
+    "message": "Supprimer les étagères, entrées de menu, onglets et vidéos Shorts",
+    "description": "Shorts setting description"
+  },
+  "settingsAppearance": {
+    "message": "Apparence",
+    "description": "Appearance setting group heading"
+  },
+  "settingsTheme": {
+    "message": "Thème de couleur",
+    "description": "Theme setting label"
+  },
+  "settingsLight": {
+    "message": "Clair",
+    "description": "Light theme option"
+  },
+  "settingsDark": {
+    "message": "Sombre",
+    "description": "Dark theme option"
+  },
+  "updateAvailable": {
+    "message": "Mise à jour disponible (v$1).",
+    "description": "Update status when a newer release exists"
+  },
+  "updateNotificationTitle": {
+    "message": "Mise à jour de YTExperience disponible",
+    "description": "Notification title"
+  },
+  "updateNotificationMessage": {
+    "message": "La version $1 est disponible. Cliquez pour voir la version.",
+    "description": "Notification body"
+  },
+  "footerVersion": {
+    "message": "Version $1",
+    "description": "Footer version label"
+  },
+  "settingsLanguage": {
+    "message": "Langue",
+    "description": "Language setting label"
+  }
+}

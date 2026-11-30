@@ -1,0 +1,86 @@
+{
+  "extensionName": {
+    "message": "YTExperience",
+    "description": "Name of the extension"
+  },
+  "extensionDescription": {
+    "message": "YouTube 환경을 개선합니다. 추천 동영상, 댓글, 쇼츠를 숨기세요.",
+    "description": "Description of the extension"
+  },
+  "btnHide": {
+    "message": "추천 숨기기",
+    "description": "Button label when recommendations are visible"
+  },
+  "btnShow": {
+    "message": "추천 표시",
+    "description": "Button label when recommendations are hidden"
+  },
+  "settingsTitle": {
+    "message": "설정",
+    "description": "Popup heading"
+  },
+  "settingsFeatures": {
+    "message": "기능",
+    "description": "Settings group heading"
+  },
+  "settingsButtonText": {
+    "message": "추천 버튼 텍스트",
+    "description": "Recommendation button text setting label"
+  },
+  "settingsButtonTextDescription": {
+    "message": "표시 아이콘 옆에 텍스트 표시",
+    "description": "Recommendation button text setting description"
+  },
+  "settingsComments": {
+    "message": "YouTube 댓글",
+    "description": "Comments visibility setting label"
+  },
+  "settingsCommentsDescription": {
+    "message": "동영상 댓글 숨기기",
+    "description": "Comments visibility setting description"
+  },
+  "settingsShorts": {
+    "message": "YouTube 쇼츠",
+    "description": "Shorts setting label"
+  },
+  "settingsShortsDescription": {
+    "message": "쇼츠 선반, 메뉴 항목, 탭, 동영상 제거",
+    "description": "Shorts setting description"
+  },
+  "settingsAppearance": {
+    "message": "모양",
+    "description": "Appearance setting group heading"
+  },
+  "settingsTheme": {
+    "message": "색상 테마",
+    "description": "Theme setting label"
+  },
+  "settingsLight": {
+    "message": "라이트",
+    "description": "Light theme option"
+  },
+  "settingsDark": {
+    "message": "다크",
+    "description": "Dark theme option"
+  },
+  "updateAvailable": {
+    "message": "업데이트 가능 (v$1).",
+    "description": "Update status when a newer release exists"
+  },
+  "updateNotificationTitle": {
+    "message": "YTExperience 업데이트 가능",
+    "description": "Notification title"
+  },
+  "updateNotificationMessage": {
+    "message": "버전 $1을(를) 사용할 수 있습니다. 클릭하여 릴리스를 확인하세요.",
+    "description": "Notification body"
+  },
+  "footerVersion": {
+    "message": "버전 $1",
+    "description": "Footer version label"
+  },
+  "settingsLanguage": {
+    "message": "언어",
+    "description": "Language setting label"
+  }
+}

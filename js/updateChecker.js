@@ -1,10 +1,13 @@
 (() => {
-	const RELEASE_URL = 'https://api.github.com/repos/Creeperucan/recommended-remover/releases/latest';
-	const status = document.getElementById('update-status');
-	const message = document.getElementById('update-message');
+	const UPDATE_INFO_KEY = 'rr_update_info';
+	const footer = document.getElementById('update-status');
+	const link = document.getElementById('update-link');
+	const version = chrome.runtime.getManifest().version;
 
-	function localized(key, fallback, substitutions) {
-		return chrome.i18n.getMessage(key, substitutions) || fallback;
+	let lastInfo = null;
+
+	function localizeFooter() {
+		document.getElementById('footer-version').textContent = RRI18n.t('footerVersion', `Version ${version}`, [version]);
 	}
 
 	function parseVersion(value) {
@@ -12,59 +15,41 @@
 		return match ? match.slice(1).map(part => Number(part || 0)) : null;
 	}
 
-	function isNewerVersion(latest, current) {
-		const latestParts = parseVersion(latest);
-		const currentParts = parseVersion(current);
-        
-		if (!latestParts || !currentParts) return null;
-
-		for (let index = 0; index < 3; index += 1) {
-			if (latestParts[index] !== currentParts[index]) return latestParts[index] > currentParts[index];
+	function isNewer(latest, current) {
+		const a = parseVersion(latest);
+		const b = parseVersion(current);
+		if (!a || !b) return false;
+		for (let i = 0; i < 3; i += 1) {
+			if (a[i] !== b[i]) return a[i] > b[i];
 		}
-
 		return false;
 	}
 
-	function showStatus(state, text) {
-		status.dataset.state = state;
-		message.textContent = text;
-	}
-
-	async function checkForUpdates() {
-		try {
-			const response = await fetch(RELEASE_URL, {
-				headers: { Accept: 'application/vnd.github+json' },
-				cache: 'no-store'
-			});
-
-			if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
-
-			const release = await response.json();
-			const latestVersion = release.tag_name;
-			const comparison = isNewerVersion(latestVersion, chrome.runtime.getManifest().version);
-
-			if (comparison === null) throw new Error('Unrecognized release version');
-
-			if (comparison) {
-				showStatus('available', localized('updateAvailable', `Update available (${latestVersion}).`, [latestVersion]));
-				const link = document.createElement('a');
-
-				link.href = release.html_url || 'https://github.com/Creeperucan/recommended-remover/releases';
-				link.target = '_blank';
-				link.rel = 'noopener noreferrer';
-				link.textContent = localized('updateViewRelease', 'View release');
-
-				status.appendChild(link);
-
-			} else {
-				showStatus('current', localized('updateCurrent', `Extension is up to date (${chrome.runtime.getManifest().version}).`, [chrome.runtime.getManifest().version]));
-			}
-
-		} catch {
-			showStatus('error', localized('updateCheckFailed', 'Could not check for updates.'));
+	function render(info) {
+		lastInfo = info;
+		const available = !!info && isNewer(info.version, version);
+		footer.dataset.state = available ? 'available' : 'current';
+		link.hidden = !available;
+		if (available) {
+			link.href = info.url;
+			link.textContent = RRI18n.t('updateAvailable', 'Update available', [String(info.version).replace(/^v/i, '')]);
 		}
 	}
 
-	showStatus('checking', localized('updateChecking', 'Checking for updates...'));
-	checkForUpdates();
+	RRI18n.init().then(() => {
+		localizeFooter();
+		chrome.storage.local.get(UPDATE_INFO_KEY, stored => render(stored[UPDATE_INFO_KEY]));
+	});
+
+	chrome.storage.onChanged.addListener((changes, area) => {
+		if (area !== 'local') return;
+
+		if (changes[UPDATE_INFO_KEY]) render(changes[UPDATE_INFO_KEY].newValue);
+		if (changes[RRI18n.LANGUAGE_KEY]) {
+			RRI18n.init().then(() => {
+				localizeFooter();
+				render(lastInfo);
+			});
+		}
+	});
 })();

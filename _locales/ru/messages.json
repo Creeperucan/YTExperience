@@ -1,0 +1,86 @@
+{
+  "extensionName": {
+    "message": "YTExperience",
+    "description": "Name of the extension"
+  },
+  "extensionDescription": {
+    "message": "Улучшает работу с YouTube: скрывайте рекомендованные видео, комментарии и Shorts.",
+    "description": "Description of the extension"
+  },
+  "btnHide": {
+    "message": "Скрыть рекомендации",
+    "description": "Button label when recommendations are visible"
+  },
+  "btnShow": {
+    "message": "Показать рекомендации",
+    "description": "Button label when recommendations are hidden"
+  },
+  "settingsTitle": {
+    "message": "Настройки",
+    "description": "Popup heading"
+  },
+  "settingsFeatures": {
+    "message": "Функции",
+    "description": "Settings group heading"
+  },
+  "settingsButtonText": {
+    "message": "Текст кнопки рекомендаций",
+    "description": "Recommendation button text setting label"
+  },
+  "settingsButtonTextDescription": {
+    "message": "Показывать текст рядом со значком видимости",
+    "description": "Recommendation button text setting description"
+  },
+  "settingsComments": {
+    "message": "Комментарии YouTube",
+    "description": "Comments visibility setting label"
+  },
+  "settingsCommentsDescription": {
+    "message": "Скрывать комментарии под видео",
+    "description": "Comments visibility setting description"
+  },
+  "settingsShorts": {
+    "message": "YouTube Shorts",
+    "description": "Shorts setting label"
+  },
+  "settingsShortsDescription": {
+    "message": "Удалять полки, пункты меню, вкладки и видео Shorts",
+    "description": "Shorts setting description"
+  },
+  "settingsAppearance": {
+    "message": "Оформление",
+    "description": "Appearance setting group heading"
+  },
+  "settingsTheme": {
+    "message": "Цветовая тема",
+    "description": "Theme setting label"
+  },
+  "settingsLight": {
+    "message": "Светлая",
+    "description": "Light theme option"
+  },
+  "settingsDark": {
+    "message": "Тёмная",
+    "description": "Dark theme option"
+  },
+  "updateAvailable": {
+    "message": "Доступно обновление (v$1).",
+    "description": "Update status when a newer release exists"
+  },
+  "updateNotificationTitle": {
+    "message": "Доступно обновление YTExperience",
+    "description": "Notification title"
+  },
+  "updateNotificationMessage": {
+    "message": "Доступна версия $1. Нажмите, чтобы посмотреть релиз.",
+    "description": "Notification body"
+  },
+  "footerVersion": {
+    "message": "Версия $1",
+    "description": "Footer version label"
+  },
+  "settingsLanguage": {
+    "message": "Язык",
+    "description": "Language setting label"
+  }
+}

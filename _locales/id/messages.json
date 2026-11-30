@@ -1,0 +1,86 @@
+{
+  "extensionName": {
+    "message": "YTExperience",
+    "description": "Name of the extension"
+  },
+  "extensionDescription": {
+    "message": "Tingkatkan pengalaman YouTube Anda: sembunyikan video rekomendasi, komentar, dan Shorts.",
+    "description": "Description of the extension"
+  },
+  "btnHide": {
+    "message": "Sembunyikan Rekomendasi",
+    "description": "Button label when recommendations are visible"
+  },
+  "btnShow": {
+    "message": "Tampilkan Rekomendasi",
+    "description": "Button label when recommendations are hidden"
+  },
+  "settingsTitle": {
+    "message": "Pengaturan",
+    "description": "Popup heading"
+  },
+  "settingsFeatures": {
+    "message": "Fitur",
+    "description": "Settings group heading"
+  },
+  "settingsButtonText": {
+    "message": "Teks tombol rekomendasi",
+    "description": "Recommendation button text setting label"
+  },
+  "settingsButtonTextDescription": {
+    "message": "Tampilkan teks di samping ikon visibilitas",
+    "description": "Recommendation button text setting description"
+  },
+  "settingsComments": {
+    "message": "Komentar YouTube",
+    "description": "Comments visibility setting label"
+  },
+  "settingsCommentsDescription": {
+    "message": "Sembunyikan komentar pada video",
+    "description": "Comments visibility setting description"
+  },
+  "settingsShorts": {
+    "message": "YouTube Shorts",
+    "description": "Shorts setting label"
+  },
+  "settingsShortsDescription": {
+    "message": "Hapus rak, entri menu, tab, dan video Shorts",
+    "description": "Shorts setting description"
+  },
+  "settingsAppearance": {
+    "message": "Tampilan",
+    "description": "Appearance setting group heading"
+  },
+  "settingsTheme": {
+    "message": "Tema warna",
+    "description": "Theme setting label"
+  },
+  "settingsLight": {
+    "message": "Terang",
+    "description": "Light theme option"
+  },
+  "settingsDark": {
+    "message": "Gelap",
+    "description": "Dark theme option"
+  },
+  "updateAvailable": {
+    "message": "Pembaruan tersedia (v$1).",
+    "description": "Update status when a newer release exists"
+  },
+  "updateNotificationTitle": {
+    "message": "Pembaruan YTExperience tersedia",
+    "description": "Notification title"
+  },
+  "updateNotificationMessage": {
+    "message": "Versi $1 tersedia. Klik untuk melihat rilis.",
+    "description": "Notification body"
+  },
+  "footerVersion": {
+    "message": "Versi $1",
+    "description": "Footer version label"
+  },
+  "settingsLanguage": {
+    "message": "Bahasa",
+    "description": "Language setting label"
+  }
+}

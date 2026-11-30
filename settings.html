@@ -5,25 +5,15 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Settings</title>
 	<link rel="stylesheet" href="css/settings.css">
+	<script src="js/i18n.js" defer></script>
 	<script src="js/settings.js" defer></script>
 	<script src="js/updateChecker.js" defer></script>
 </head>
 <body>
 	<main class="popup-shell">
 		<div class="settings-content">
-			<h1 class="popup-title" data-i18n="settingsTitle">Settings</h1>
 			<section class="settings-section" aria-labelledby="features-heading">
 				<h2 id="features-heading" class="section-heading" data-i18n="settingsFeatures">Features</h2>
-				<div class="setting-row">
-					<div class="setting-copy">
-						<label class="setting-label" for="badges-enabled" data-i18n="settingsBadges">Channel badges</label>
-						<p class="setting-description" data-i18n="settingsBadgesDescription">Show channel labels on YouTube</p>
-					</div>
-					<label class="switch" aria-label="Channel badges">
-						<input id="badges-enabled" type="checkbox" role="switch">
-						<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
-					</label>
-				</div>
 				<div class="setting-row">
 					<div class="setting-copy">
 						<label class="setting-label" for="button-text-enabled" data-i18n="settingsButtonText">Recommendation button text</label>
@@ -34,10 +24,30 @@
 						<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
 					</label>
 				</div>
+				<div class="setting-row">
+					<div class="setting-copy">
+						<label class="setting-label" for="comments-hidden" data-i18n="settingsComments">YouTube comments</label>
+						<p class="setting-description" data-i18n="settingsCommentsDescription">Hide comments on videos</p>
+					</div>
+					<label class="switch" aria-label="YouTube comments">
+						<input id="comments-hidden" type="checkbox" role="switch">
+						<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+					</label>
+				</div>
+				<div class="setting-row">
+					<div class="setting-copy">
+						<label class="setting-label" for="shorts-hidden" data-i18n="settingsShorts">YouTube Shorts</label>
+						<p class="setting-description" data-i18n="settingsShortsDescription">Remove Shorts shelves, menu entries, tabs and videos</p>
+					</div>
+					<label class="switch" aria-label="YouTube Shorts">
+						<input id="shorts-hidden" type="checkbox" role="switch">
+						<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+					</label>
+				</div>
 			</section>
 
-			<section class="settings-section appearance-section" aria-labelledby="appearance-heading">
-				<h2 id="appearance-heading" class="section-heading" data-i18n="settingsAppearance">Appearance</h2>
+			<details class="settings-section appearance-section" aria-labelledby="appearance-heading">
+				<summary id="appearance-heading" class="section-heading" data-i18n="settingsAppearance">Appearance</summary>
 				<div class="setting-row theme-row">
 					<span class="setting-label" data-i18n="settingsTheme">Color theme</span>
 					<div class="theme-options" role="group" aria-label="Color theme">
@@ -56,12 +66,77 @@
 						</button>
 					</div>
 				</div>
-			</section>
+				<div class="setting-row theme-row">
+					<span class="setting-label" data-i18n="settingsLanguage">Language</span>
+					<button id="language-button" class="dropdown-button" type="button" aria-haspopup="listbox" aria-expanded="false">
+						<span id="language-current">English</span>
+						<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+					</button>
+				</div>
+			</details>
 		</div>
-		<footer id="update-status" class="update-status" data-state="checking" role="status" aria-live="polite">
-			<span class="update-indicator" aria-hidden="true"></span>
-			<span id="update-message" data-i18n="updateChecking">Checking for updates...</span>
+		<footer id="update-status" class="update-status" data-state="current">
+			<span class="footer-credit"><a class="footer-author" href="https://github.com/Creeperucan/YTExperience" target="_blank" rel="noopener noreferrer">Creeperucan</a> <span class="footer-sep" aria-hidden="true">&bull;</span> <span id="footer-version"></span></span>
+			<a id="update-link" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
 		</footer>
+		<div id="language-menu" class="dropdown-menu" role="listbox" hidden>
+			<button class="dropdown-item" type="button" role="option" data-language-option="en">
+				<span>English</span>
+				<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.4 5 8.9l4.5-5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+			</button>
+			<button class="dropdown-item" type="button" role="option" data-language-option="tr">
+				<span>Türkçe</span>
+				<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.4 5 8.9l4.5-5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+			</button>
+			<button class="dropdown-item" type="button" role="option" data-language-option="es">
+				<span>Español</span>
+				<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.4 5 8.9l4.5-5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+			</button>
+			<button class="dropdown-item" type="button" role="option" data-language-option="fr">
+				<span>Français</span>
+				<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.4 5 8.9l4.5-5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+			</button>
+			<button class="dropdown-item" type="button" role="option" data-language-option="de">
+				<span>Deutsch</span>
+				<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.4 5 8.9l4.5-5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+			</button>
+			<button class="dropdown-item" type="button" role="option" data-language-option="pt_BR">
+				<span>Português (Brasil)</span>
+				<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.4 5 8.9l4.5-5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+			</button>
+			<button class="dropdown-item" type="button" role="option" data-language-option="it">
+				<span>Italiano</span>
+				<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.4 5 8.9l4.5-5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+			</button>
+			<button class="dropdown-item" type="button" role="option" data-language-option="ru">
+				<span>Русский</span>
+				<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.4 5 8.9l4.5-5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+			</button>
+			<button class="dropdown-item" type="button" role="option" data-language-option="ar">
+				<span>العربية</span>
+				<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.4 5 8.9l4.5-5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+			</button>
+			<button class="dropdown-item" type="button" role="option" data-language-option="hi">
+				<span>हिन्दी</span>
+				<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.4 5 8.9l4.5-5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+			</button>
+			<button class="dropdown-item" type="button" role="option" data-language-option="zh_CN">
+				<span>中文（简体）</span>
+				<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.4 5 8.9l4.5-5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+			</button>
+			<button class="dropdown-item" type="button" role="option" data-language-option="ja">
+				<span>日本語</span>
+				<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.4 5 8.9l4.5-5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+			</button>
+			<button class="dropdown-item" type="button" role="option" data-language-option="ko">
+				<span>한국어</span>
+				<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.4 5 8.9l4.5-5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+			</button>
+			<button class="dropdown-item" type="button" role="option" data-language-option="id">
+				<span>Bahasa Indonesia</span>
+				<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.4 5 8.9l4.5-5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+			</button>
+		</div>
 	</main>
 </body>
 </html>

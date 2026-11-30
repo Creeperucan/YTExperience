@@ -1,0 +1,86 @@
+{
+  "extensionName": {
+    "message": "YTExperience",
+    "description": "Name of the extension"
+  },
+  "extensionDescription": {
+    "message": "改善你的 YouTube 体验：隐藏推荐视频、评论和 Shorts。",
+    "description": "Description of the extension"
+  },
+  "btnHide": {
+    "message": "隐藏推荐",
+    "description": "Button label when recommendations are visible"
+  },
+  "btnShow": {
+    "message": "显示推荐",
+    "description": "Button label when recommendations are hidden"
+  },
+  "settingsTitle": {
+    "message": "设置",
+    "description": "Popup heading"
+  },
+  "settingsFeatures": {
+    "message": "功能",
+    "description": "Settings group heading"
+  },
+  "settingsButtonText": {
+    "message": "推荐按钮文字",
+    "description": "Recommendation button text setting label"
+  },
+  "settingsButtonTextDescription": {
+    "message": "在可见性图标旁显示文字",
+    "description": "Recommendation button text setting description"
+  },
+  "settingsComments": {
+    "message": "YouTube 评论",
+    "description": "Comments visibility setting label"
+  },
+  "settingsCommentsDescription": {
+    "message": "隐藏视频下方的评论",
+    "description": "Comments visibility setting description"
+  },
+  "settingsShorts": {
+    "message": "YouTube Shorts",
+    "description": "Shorts setting label"
+  },
+  "settingsShortsDescription": {
+    "message": "移除 Shorts 栏目、菜单项、标签页和视频",
+    "description": "Shorts setting description"
+  },
+  "settingsAppearance": {
+    "message": "外观",
+    "description": "Appearance setting group heading"
+  },
+  "settingsTheme": {
+    "message": "颜色主题",
+    "description": "Theme setting label"
+  },
+  "settingsLight": {
+    "message": "浅色",
+    "description": "Light theme option"
+  },
+  "settingsDark": {
+    "message": "深色",
+    "description": "Dark theme option"
+  },
+  "updateAvailable": {
+    "message": "有可用更新 (v$1)。",
+    "description": "Update status when a newer release exists"
+  },
+  "updateNotificationTitle": {
+    "message": "YTExperience 有可用更新",
+    "description": "Notification title"
+  },
+  "updateNotificationMessage": {
+    "message": "版本 $1 已发布。点击查看发布页面。",
+    "description": "Notification body"
+  },
+  "footerVersion": {
+    "message": "版本 $1",
+    "description": "Footer version label"
+  },
+  "settingsLanguage": {
+    "message": "语言",
+    "description": "Language setting label"
+  }
+}

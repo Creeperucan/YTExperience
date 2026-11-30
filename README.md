@@ -1,5 +1,10 @@
 # About
-With this extension, you can hide the recommendations on the right side while watching YouTube videos. Additionally, many more features will be added to this extension.
+This extension lets you easily change certain settings for YouTube.
+
+# Features
+1. While watching a video, you can hide the recommended videos on the right side and choose to show them again. It offers a better experience than "Cinema Mode."
+2. You can hide the comments section.
+3. You can close the Shorts completely.
 
 ### Before
 <img width="1855" height="996" alt="Screenshot_3" src="https://github.com/user-attachments/assets/ab571707-b2e3-413f-bb83-452e162c0517" /> 

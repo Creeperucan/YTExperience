@@ -16,4 +16,4 @@ This extension lets you easily change certain settings for YouTube.
 1. Unzip this folder.
 2. Open `chrome://extensions` (or `edge://extensions`, `brave://extensions`).
 3. Turn on **Developer mode**.
-4. Click **Load unpacked** and choose the `recommended-remover` folder.
+4. Click **Load unpacked** and choose the `YTExperience` folder.

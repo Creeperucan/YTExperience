@@ -1,4 +1,4 @@
-# About
+# What Is YTExperience?
 This extension lets you easily change certain settings for YouTube.
 
 # Features

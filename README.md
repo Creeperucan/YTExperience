@@ -8,6 +8,10 @@ This extension lets you easily change certain settings for YouTube.
 4. You can hide the recommended “Mix” playlists on the homepage.
 5. You can hide YouTube's own recommendations (Premium recommendations, etc.).
 
+### Extension Menu
+<img width="315" height="580" alt="image" src="https://github.com/user-attachments/assets/f1f5826e-409f-4b54-9b5c-adaa14d82e37" />
+
+
 ### Before
 <img width="1855" height="996" alt="Screenshot_3" src="https://github.com/user-attachments/assets/ab571707-b2e3-413f-bb83-452e162c0517" /> 
 

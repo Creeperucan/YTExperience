@@ -5,6 +5,8 @@ This extension lets you easily change certain settings for YouTube.
 1. While watching a video, you can hide the recommended videos on the right side and choose to show them again. It offers a better experience than "Cinema Mode."
 2. You can hide the comments section.
 3. You can close the Shorts completely.
+4. You can hide the recommended “Mix” playlists on the homepage.
+5. You can hide YouTube's own recommendations (Premium recommendations, etc.).
 
 ### Before
 <img width="1855" height="996" alt="Screenshot_3" src="https://github.com/user-attachments/assets/ab571707-b2e3-413f-bb83-452e162c0517" /> 

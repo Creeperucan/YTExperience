@@ -82,5 +82,37 @@
   "settingsLanguage": {
     "message": "Bahasa",
     "description": "Language setting label"
+  },
+  "settingsButton": {
+    "message": "Tombol rekomendasi",
+    "description": "Recommendation button setting label"
+  },
+  "settingsButtonDescription": {
+    "message": "Tampilkan tombol sembunyikan rekomendasi pada video",
+    "description": "Recommendation button setting description"
+  },
+  "settingsMixes": {
+    "message": "Playlist Mix",
+    "description": "Mix playlists setting label"
+  },
+  "settingsMixesDescription": {
+    "message": "Hapus playlist Mix yang direkomendasikan dari beranda",
+    "description": "Mix playlists setting description"
+  },
+  "settingsPromos": {
+    "message": "Promosi YouTube",
+    "description": "YouTube promotions setting label"
+  },
+  "settingsPromosDescription": {
+    "message": "Sembunyikan rekomendasi dari YouTube sendiri, seperti penawaran Premium",
+    "description": "YouTube promotions setting description"
+  },
+  "groupRecommendations": {
+    "message": "Rekomendasi",
+    "description": "Features group heading"
+  },
+  "groupContent": {
+    "message": "Konten",
+    "description": "Features group heading"
   }
 }

@@ -82,5 +82,37 @@
   "settingsLanguage": {
     "message": "语言",
     "description": "Language setting label"
+  },
+  "settingsButton": {
+    "message": "推荐按钮",
+    "description": "Recommendation button setting label"
+  },
+  "settingsButtonDescription": {
+    "message": "在视频上显示“隐藏推荐”按钮",
+    "description": "Recommendation button setting description"
+  },
+  "settingsMixes": {
+    "message": "合辑播放列表",
+    "description": "Mix playlists setting label"
+  },
+  "settingsMixesDescription": {
+    "message": "从首页移除推荐的合辑播放列表",
+    "description": "Mix playlists setting description"
+  },
+  "settingsPromos": {
+    "message": "YouTube 推广",
+    "description": "YouTube promotions setting label"
+  },
+  "settingsPromosDescription": {
+    "message": "隐藏 YouTube 自己的推荐，例如 Premium 优惠",
+    "description": "YouTube promotions setting description"
+  },
+  "groupRecommendations": {
+    "message": "推荐",
+    "description": "Features group heading"
+  },
+  "groupContent": {
+    "message": "内容",
+    "description": "Features group heading"
   }
 }

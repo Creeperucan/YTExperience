@@ -100,5 +100,37 @@
   "settingsLanguage": {
     "message": "Language",
     "description": "Language setting label"
+  },
+  "settingsButton": {
+    "message": "Recommendation button",
+    "description": "Recommendation button setting label"
+  },
+  "settingsButtonDescription": {
+    "message": "Show the Hide Recommendations button on videos",
+    "description": "Recommendation button setting description"
+  },
+  "settingsMixes": {
+    "message": "Mix playlists",
+    "description": "Mix playlists setting label"
+  },
+  "settingsMixesDescription": {
+    "message": "Remove recommended Mix playlists from the home page",
+    "description": "Mix playlists setting description"
+  },
+  "settingsPromos": {
+    "message": "YouTube promotions",
+    "description": "YouTube promotions setting label"
+  },
+  "settingsPromosDescription": {
+    "message": "Hide YouTube's own recommendations, such as Premium offers",
+    "description": "YouTube promotions setting description"
+  },
+  "groupRecommendations": {
+    "message": "Recommendations",
+    "description": "Features group heading"
+  },
+  "groupContent": {
+    "message": "Content",
+    "description": "Features group heading"
   }
 }

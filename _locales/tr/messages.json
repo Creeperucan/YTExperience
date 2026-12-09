@@ -100,5 +100,37 @@
   "settingsLanguage": {
     "message": "Dil",
     "description": "Dil ayarı etiketi"
+  },
+  "settingsButton": {
+    "message": "Öneri butonu",
+    "description": "Recommendation button setting label"
+  },
+  "settingsButtonDescription": {
+    "message": "Videolarda Önerilenleri Kapat butonunu göster",
+    "description": "Recommendation button setting description"
+  },
+  "settingsMixes": {
+    "message": "Mix oynatma listeleri",
+    "description": "Mix playlists setting label"
+  },
+  "settingsMixesDescription": {
+    "message": "Önerilen Mix oynatma listelerini ana sayfadan kaldır",
+    "description": "Mix playlists setting description"
+  },
+  "settingsPromos": {
+    "message": "YouTube tanıtımları",
+    "description": "YouTube promotions setting label"
+  },
+  "settingsPromosDescription": {
+    "message": "Premium teklifleri gibi YouTube'un kendi önerilerini gizle",
+    "description": "YouTube promotions setting description"
+  },
+  "groupRecommendations": {
+    "message": "Öneriler",
+    "description": "Features group heading"
+  },
+  "groupContent": {
+    "message": "İçerik",
+    "description": "Features group heading"
   }
 }

@@ -74,3 +74,32 @@ html.rr-hide-shorts yt-chip-cloud-chip-renderer:has(a[href="/feed/shorts"]),
 html.rr-hide-shorts ytd-search-filter-renderer:has(a[href*="shorts"]) {
   display: none !important;
 }
+
+/* Mix playlists recommended on the home page */
+html.rr-hide-mixes ytd-browse[page-subtype="home"] ytd-rich-item-renderer:has(a[href*="list=RD"]),
+html.rr-hide-mixes ytd-browse[page-subtype="home"] ytd-rich-item-renderer:has(ytd-radio-renderer),
+html.rr-hide-mixes ytd-browse[page-subtype="home"] ytd-rich-item-renderer:has(yt-lockup-view-model a[href*="list=RD"]) {
+  display: none !important;
+}
+
+/* YouTube's own promotions (Premium upsells, banners, mealbars) */
+html.rr-hide-promos ytd-statement-banner-renderer,
+html.rr-hide-promos ytd-banner-promo-renderer,
+html.rr-hide-promos ytd-mealbar-promo-renderer,
+html.rr-hide-promos yt-mealbar-promo-renderer,
+html.rr-hide-promos ytd-brand-video-singleton-renderer,
+html.rr-hide-promos ytd-primetime-promo-renderer,
+html.rr-hide-promos ytd-compact-promoted-item-renderer,
+html.rr-hide-promos ytd-rich-section-renderer:has(ytd-statement-banner-renderer),
+html.rr-hide-promos ytd-rich-section-renderer:has(ytd-brand-video-singleton-renderer),
+html.rr-hide-promos ytd-rich-section-renderer:has(ytd-banner-promo-renderer),
+html.rr-hide-promos ytd-rich-section-renderer:has(a[href^="/premium"]),
+html.rr-hide-promos ytd-guide-entry-renderer:has(a[href^="/premium"]),
+html.rr-hide-promos ytd-guide-collapsible-section-entry-renderer:has(a[href^="/premium"]),
+html.rr-hide-promos ytd-mini-guide-entry-renderer:has(a[href^="/premium"]),
+html.rr-hide-promos ytd-topbar-menu-button-renderer:has(a[href^="/premium"]),
+html.rr-hide-promos ytd-compact-link-renderer:has(a[href^="/premium"]),
+html.rr-hide-promos ytd-button-renderer:has(a[href^="/premium"]),
+html.rr-hide-promos yt-button-shape:has(a[href^="/premium"]) {
+  display: none !important;
+}

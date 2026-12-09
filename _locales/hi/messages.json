@@ -82,5 +82,37 @@
   "settingsLanguage": {
     "message": "भाषा",
     "description": "Language setting label"
+  },
+  "settingsButton": {
+    "message": "सुझाव बटन",
+    "description": "Recommendation button setting label"
+  },
+  "settingsButtonDescription": {
+    "message": "वीडियो पर सुझाव छिपाने वाला बटन दिखाएँ",
+    "description": "Recommendation button setting description"
+  },
+  "settingsMixes": {
+    "message": "Mix प्लेलिस्ट",
+    "description": "Mix playlists setting label"
+  },
+  "settingsMixesDescription": {
+    "message": "होम पेज से सुझाई गई Mix प्लेलिस्ट हटाएँ",
+    "description": "Mix playlists setting description"
+  },
+  "settingsPromos": {
+    "message": "YouTube प्रमोशन",
+    "description": "YouTube promotions setting label"
+  },
+  "settingsPromosDescription": {
+    "message": "YouTube के अपने सुझाव छिपाएँ, जैसे Premium ऑफ़र",
+    "description": "YouTube promotions setting description"
+  },
+  "groupRecommendations": {
+    "message": "सुझाव",
+    "description": "Features group heading"
+  },
+  "groupContent": {
+    "message": "सामग्री",
+    "description": "Features group heading"
   }
 }

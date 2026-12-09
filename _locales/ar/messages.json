@@ -82,5 +82,37 @@
   "settingsLanguage": {
     "message": "اللغة",
     "description": "Language setting label"
+  },
+  "settingsButton": {
+    "message": "زر التوصيات",
+    "description": "Recommendation button setting label"
+  },
+  "settingsButtonDescription": {
+    "message": "إظهار زر إخفاء التوصيات في الفيديوهات",
+    "description": "Recommendation button setting description"
+  },
+  "settingsMixes": {
+    "message": "قوائم تشغيل Mix",
+    "description": "Mix playlists setting label"
+  },
+  "settingsMixesDescription": {
+    "message": "إزالة قوائم تشغيل Mix المقترحة من الصفحة الرئيسية",
+    "description": "Mix playlists setting description"
+  },
+  "settingsPromos": {
+    "message": "عروض يوتيوب الترويجية",
+    "description": "YouTube promotions setting label"
+  },
+  "settingsPromosDescription": {
+    "message": "إخفاء توصيات يوتيوب الخاصة مثل عروض Premium",
+    "description": "YouTube promotions setting description"
+  },
+  "groupRecommendations": {
+    "message": "التوصيات",
+    "description": "Features group heading"
+  },
+  "groupContent": {
+    "message": "المحتوى",
+    "description": "Features group heading"
   }
 }

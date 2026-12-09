@@ -82,5 +82,37 @@
   "settingsLanguage": {
     "message": "言語",
     "description": "Language setting label"
+  },
+  "settingsButton": {
+    "message": "おすすめボタン",
+    "description": "Recommendation button setting label"
+  },
+  "settingsButtonDescription": {
+    "message": "動画に「おすすめを非表示」ボタンを表示する",
+    "description": "Recommendation button setting description"
+  },
+  "settingsMixes": {
+    "message": "ミックスリスト",
+    "description": "Mix playlists setting label"
+  },
+  "settingsMixesDescription": {
+    "message": "ホームからおすすめのミックスリストを削除する",
+    "description": "Mix playlists setting description"
+  },
+  "settingsPromos": {
+    "message": "YouTube のプロモーション",
+    "description": "YouTube promotions setting label"
+  },
+  "settingsPromosDescription": {
+    "message": "Premium の案内など、YouTube 自身のおすすめを非表示にする",
+    "description": "YouTube promotions setting description"
+  },
+  "groupRecommendations": {
+    "message": "おすすめ",
+    "description": "Features group heading"
+  },
+  "groupContent": {
+    "message": "コンテンツ",
+    "description": "Features group heading"
   }
 }

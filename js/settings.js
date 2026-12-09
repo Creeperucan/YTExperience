@@ -2,17 +2,25 @@
   const BUTTON_TEXT_KEY = 'rr_show_button_text';
   const SHORTS_HIDDEN_KEY = 'rr_hide_shorts';
   const COMMENTS_HIDDEN_KEY = 'rr_hide_comments';
+  const MIXES_HIDDEN_KEY = 'rr_hide_mixes';
+  const PROMOS_HIDDEN_KEY = 'rr_hide_promos';
+  const BUTTON_ENABLED_KEY = 'rr_show_button';
   const THEME_KEY = 'rr_theme';
   const LANGUAGE_KEY = RRI18n.LANGUAGE_KEY;
   const buttonTextInput = document.getElementById('button-text-enabled');
   const shortsHiddenInput = document.getElementById('shorts-hidden');
   const commentsHiddenInput = document.getElementById('comments-hidden');
+  const mixesHiddenInput = document.getElementById('mixes-hidden');
+  const promosHiddenInput = document.getElementById('promos-hidden');
+  const buttonEnabledInput = document.getElementById('button-enabled');
   const themeOptions = [...document.querySelectorAll('[data-theme-option]')];
   const languageButton = document.getElementById('language-button');
   const languageCurrent = document.getElementById('language-current');
   const languageMenu = document.getElementById('language-menu');
   const languageItems = [...languageMenu.querySelectorAll('[data-language-option]')];
   const shell = document.querySelector('.popup-shell');
+  const GROUPS_KEY = 'rr_open_groups';
+  const groups = [...document.querySelectorAll('.feature-group')];
 
   function message(key, fallback) {
     return RRI18n.t(key, fallback);
@@ -24,6 +32,9 @@
     });
 
     buttonTextInput.closest('.switch').setAttribute('aria-label', message('settingsButtonText', 'Recommendation button text'));
+    buttonEnabledInput.closest('.switch').setAttribute('aria-label', message('settingsButton', 'Recommendation button'));
+    mixesHiddenInput.closest('.switch').setAttribute('aria-label', message('settingsMixes', 'Mix playlists'));
+    promosHiddenInput.closest('.switch').setAttribute('aria-label', message('settingsPromos', 'YouTube promotions'));
     shortsHiddenInput.closest('.switch').setAttribute('aria-label', message('settingsShorts', 'YouTube Shorts'));
     commentsHiddenInput.closest('.switch').setAttribute('aria-label', message('settingsComments', 'YouTube comments'));
     document.querySelector('.theme-options').setAttribute('aria-label', message('settingsTheme', 'Color theme'));
@@ -51,6 +62,12 @@
     });
   }
 
+  // The button text option only matters while the button itself is shown.
+  function syncButtonTextState() {
+    buttonTextInput.disabled = !buttonEnabledInput.checked;
+    buttonTextInput.closest('.setting-row').classList.toggle('is-disabled', !buttonEnabledInput.checked);
+  }
+
   RRI18n.init().then(language => {
     localize();
     applyLanguage(language);
@@ -60,11 +77,22 @@
     [BUTTON_TEXT_KEY]: true,
     [SHORTS_HIDDEN_KEY]: false,
     [COMMENTS_HIDDEN_KEY]: false,
-    [THEME_KEY]: 'light'
+    [MIXES_HIDDEN_KEY]: false,
+    [PROMOS_HIDDEN_KEY]: false,
+    [BUTTON_ENABLED_KEY]: true,
+    [THEME_KEY]: 'light',
+    [GROUPS_KEY]: null
   }, preferences => {
+    if (Array.isArray(preferences[GROUPS_KEY])) {
+      groups.forEach(group => { group.open = preferences[GROUPS_KEY].includes(group.dataset.group); });
+    }
     buttonTextInput.checked = preferences[BUTTON_TEXT_KEY] !== false;
     shortsHiddenInput.checked = preferences[SHORTS_HIDDEN_KEY] === true;
     commentsHiddenInput.checked = preferences[COMMENTS_HIDDEN_KEY] === true;
+    mixesHiddenInput.checked = preferences[MIXES_HIDDEN_KEY] === true;
+    promosHiddenInput.checked = preferences[PROMOS_HIDDEN_KEY] === true;
+    buttonEnabledInput.checked = preferences[BUTTON_ENABLED_KEY] !== false;
+    syncButtonTextState();
     applyTheme(preferences[THEME_KEY]);
   });
 
@@ -78,6 +106,26 @@
 
   commentsHiddenInput.addEventListener('change', () => {
     chrome.storage.local.set({ [COMMENTS_HIDDEN_KEY]: commentsHiddenInput.checked });
+  });
+
+  mixesHiddenInput.addEventListener('change', () => {
+    chrome.storage.local.set({ [MIXES_HIDDEN_KEY]: mixesHiddenInput.checked });
+  });
+
+  promosHiddenInput.addEventListener('change', () => {
+    chrome.storage.local.set({ [PROMOS_HIDDEN_KEY]: promosHiddenInput.checked });
+  });
+
+  buttonEnabledInput.addEventListener('change', () => {
+    syncButtonTextState();
+    chrome.storage.local.set({ [BUTTON_ENABLED_KEY]: buttonEnabledInput.checked });
+  });
+
+  groups.forEach(group => {
+    group.addEventListener('toggle', () => {
+      const open = groups.filter(g => g.open).map(g => g.dataset.group);
+      chrome.storage.local.set({ [GROUPS_KEY]: open });
+    });
   });
 
   function positionMenu() {
@@ -171,6 +219,19 @@
       commentsHiddenInput.checked = changes[COMMENTS_HIDDEN_KEY].newValue === true;
     }
     
+    if (changes[MIXES_HIDDEN_KEY]) {
+      mixesHiddenInput.checked = changes[MIXES_HIDDEN_KEY].newValue === true;
+    }
+
+    if (changes[PROMOS_HIDDEN_KEY]) {
+      promosHiddenInput.checked = changes[PROMOS_HIDDEN_KEY].newValue === true;
+    }
+
+    if (changes[BUTTON_ENABLED_KEY]) {
+      buttonEnabledInput.checked = changes[BUTTON_ENABLED_KEY].newValue !== false;
+      syncButtonTextState();
+    }
+
     if (changes[LANGUAGE_KEY]) {
       RRI18n.init().then(language => {
         localize();

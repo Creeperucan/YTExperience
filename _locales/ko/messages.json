@@ -82,5 +82,37 @@
   "settingsLanguage": {
     "message": "언어",
     "description": "Language setting label"
+  },
+  "settingsButton": {
+    "message": "추천 버튼",
+    "description": "Recommendation button setting label"
+  },
+  "settingsButtonDescription": {
+    "message": "동영상에 추천 숨기기 버튼 표시",
+    "description": "Recommendation button setting description"
+  },
+  "settingsMixes": {
+    "message": "믹스 재생목록",
+    "description": "Mix playlists setting label"
+  },
+  "settingsMixesDescription": {
+    "message": "홈 화면에서 추천 믹스 재생목록 제거",
+    "description": "Mix playlists setting description"
+  },
+  "settingsPromos": {
+    "message": "YouTube 프로모션",
+    "description": "YouTube promotions setting label"
+  },
+  "settingsPromosDescription": {
+    "message": "Premium 안내 등 YouTube 자체 추천 숨기기",
+    "description": "YouTube promotions setting description"
+  },
+  "groupRecommendations": {
+    "message": "추천",
+    "description": "Features group heading"
+  },
+  "groupContent": {
+    "message": "콘텐츠",
+    "description": "Features group heading"
   }
 }

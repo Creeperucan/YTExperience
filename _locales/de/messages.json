@@ -82,5 +82,37 @@
   "settingsLanguage": {
     "message": "Sprache",
     "description": "Language setting label"
+  },
+  "settingsButton": {
+    "message": "Empfehlungs-Button",
+    "description": "Recommendation button setting label"
+  },
+  "settingsButtonDescription": {
+    "message": "Den Button zum Ausblenden von Empfehlungen bei Videos anzeigen",
+    "description": "Recommendation button setting description"
+  },
+  "settingsMixes": {
+    "message": "Mix-Playlists",
+    "description": "Mix playlists setting label"
+  },
+  "settingsMixesDescription": {
+    "message": "Empfohlene Mix-Playlists von der Startseite entfernen",
+    "description": "Mix playlists setting description"
+  },
+  "settingsPromos": {
+    "message": "YouTube-Werbeaktionen",
+    "description": "YouTube promotions setting label"
+  },
+  "settingsPromosDescription": {
+    "message": "YouTubes eigene Empfehlungen wie Premium-Angebote ausblenden",
+    "description": "YouTube promotions setting description"
+  },
+  "groupRecommendations": {
+    "message": "Empfehlungen",
+    "description": "Features group heading"
+  },
+  "groupContent": {
+    "message": "Inhalte",
+    "description": "Features group heading"
   }
 }

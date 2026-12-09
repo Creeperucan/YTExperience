@@ -14,36 +14,72 @@
 		<div class="settings-content">
 			<section class="settings-section" aria-labelledby="features-heading">
 				<h2 id="features-heading" class="section-heading" data-i18n="settingsFeatures">Features</h2>
-				<div class="setting-row">
-					<div class="setting-copy">
-						<label class="setting-label" for="button-text-enabled" data-i18n="settingsButtonText">Recommendation button text</label>
-						<p class="setting-description" data-i18n="settingsButtonTextDescription">Show text beside the visibility icon</p>
+				<details class="settings-section feature-group" data-group="recommendations" open>
+					<summary class="section-heading group-heading" data-i18n="groupRecommendations">Recommendations</summary>
+					<div class="setting-row">
+						<div class="setting-copy">
+							<label class="setting-label" for="button-enabled" data-i18n="settingsButton">Recommendation button</label>
+							<p class="setting-description" data-i18n="settingsButtonDescription">Show the Hide Recommendations button on videos</p>
+						</div>
+						<label class="switch" aria-label="Recommendation button">
+							<input id="button-enabled" type="checkbox" role="switch" checked>
+							<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+						</label>
 					</div>
-					<label class="switch" aria-label="Recommendation button text">
-						<input id="button-text-enabled" type="checkbox" role="switch" checked>
-						<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
-					</label>
-				</div>
-				<div class="setting-row">
-					<div class="setting-copy">
-						<label class="setting-label" for="comments-hidden" data-i18n="settingsComments">YouTube comments</label>
-						<p class="setting-description" data-i18n="settingsCommentsDescription">Hide comments on videos</p>
+					<div class="setting-row">
+						<div class="setting-copy">
+							<label class="setting-label" for="button-text-enabled" data-i18n="settingsButtonText">Recommendation button text</label>
+							<p class="setting-description" data-i18n="settingsButtonTextDescription">Show text beside the visibility icon</p>
+						</div>
+						<label class="switch" aria-label="Recommendation button text">
+							<input id="button-text-enabled" type="checkbox" role="switch" checked>
+							<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+						</label>
 					</div>
-					<label class="switch" aria-label="YouTube comments">
-						<input id="comments-hidden" type="checkbox" role="switch">
-						<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
-					</label>
-				</div>
-				<div class="setting-row">
-					<div class="setting-copy">
-						<label class="setting-label" for="shorts-hidden" data-i18n="settingsShorts">YouTube Shorts</label>
-						<p class="setting-description" data-i18n="settingsShortsDescription">Remove Shorts shelves, menu entries, tabs and videos</p>
+					<div class="setting-row">
+						<div class="setting-copy">
+							<label class="setting-label" for="mixes-hidden" data-i18n="settingsMixes">Mix playlists</label>
+							<p class="setting-description" data-i18n="settingsMixesDescription">Remove recommended Mix playlists from the home page</p>
+						</div>
+						<label class="switch" aria-label="Mix playlists">
+							<input id="mixes-hidden" type="checkbox" role="switch">
+							<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+						</label>
 					</div>
-					<label class="switch" aria-label="YouTube Shorts">
-						<input id="shorts-hidden" type="checkbox" role="switch">
-						<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
-					</label>
-				</div>
+					<div class="setting-row">
+						<div class="setting-copy">
+							<label class="setting-label" for="promos-hidden" data-i18n="settingsPromos">YouTube promotions</label>
+							<p class="setting-description" data-i18n="settingsPromosDescription">Hide YouTube's own recommendations, such as Premium offers</p>
+						</div>
+						<label class="switch" aria-label="YouTube promotions">
+							<input id="promos-hidden" type="checkbox" role="switch">
+							<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+						</label>
+					</div>
+				</details>
+				<details class="settings-section feature-group" data-group="content">
+					<summary class="section-heading group-heading" data-i18n="groupContent">Content</summary>
+					<div class="setting-row">
+						<div class="setting-copy">
+							<label class="setting-label" for="comments-hidden" data-i18n="settingsComments">YouTube comments</label>
+							<p class="setting-description" data-i18n="settingsCommentsDescription">Hide comments on videos</p>
+						</div>
+						<label class="switch" aria-label="YouTube comments">
+							<input id="comments-hidden" type="checkbox" role="switch">
+							<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+						</label>
+					</div>
+					<div class="setting-row">
+						<div class="setting-copy">
+							<label class="setting-label" for="shorts-hidden" data-i18n="settingsShorts">YouTube Shorts</label>
+							<p class="setting-description" data-i18n="settingsShortsDescription">Remove Shorts shelves, menu entries, tabs and videos</p>
+						</div>
+						<label class="switch" aria-label="YouTube Shorts">
+							<input id="shorts-hidden" type="checkbox" role="switch">
+							<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+						</label>
+					</div>
+				</details>
 			</section>
 
 			<details class="settings-section appearance-section" aria-labelledby="appearance-heading">

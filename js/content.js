@@ -3,12 +3,18 @@
   const BUTTON_TEXT_KEY = 'rr_show_button_text';
   const COMMENTS_HIDDEN_KEY = 'rr_hide_comments';
   const SHORTS_HIDDEN_KEY = 'rr_hide_shorts';
+  const MIXES_HIDDEN_KEY = 'rr_hide_mixes';
+  const PROMOS_HIDDEN_KEY = 'rr_hide_promos';
+  const BUTTON_ENABLED_KEY = 'rr_show_button';
 
   let observer = null;
   let cachedHidden = false;
   let showButtonText = true;
   let hideComments = false;
   let hideShorts = false;
+  let hideMixes = false;
+  let hidePromos = false;
+  let buttonEnabled = true;
   let debounceTimer = null;
 
   function isContextValid() {
@@ -43,13 +49,16 @@
     }
 
     try {
-      chrome.storage.local.get([STORAGE_KEY, BUTTON_TEXT_KEY, COMMENTS_HIDDEN_KEY, SHORTS_HIDDEN_KEY], (r) => {
+      chrome.storage.local.get([STORAGE_KEY, BUTTON_TEXT_KEY, COMMENTS_HIDDEN_KEY, SHORTS_HIDDEN_KEY, MIXES_HIDDEN_KEY, PROMOS_HIDDEN_KEY, BUTTON_ENABLED_KEY], (r) => {
         if (chrome.runtime.lastError) return;
 
         cachedHidden = !!r[STORAGE_KEY];
         showButtonText = r[BUTTON_TEXT_KEY] !== false;
         hideComments = r[COMMENTS_HIDDEN_KEY] === true;
         hideShorts = r[SHORTS_HIDDEN_KEY] === true;
+        hideMixes = r[MIXES_HIDDEN_KEY] === true;
+        hidePromos = r[PROMOS_HIDDEN_KEY] === true;
+        buttonEnabled = r[BUTTON_ENABLED_KEY] !== false;
         applyPageFlags();
         cb(cachedHidden);
       });
@@ -84,7 +93,8 @@
     const elements = getTargets();
     if (elements.length === 0) return;
 
-    const newDisplay = hidden ? 'none' : '';
+    // With the button turned off there is no way to undo the hiding, so recommendations are shown.
+    const newDisplay = hidden && buttonEnabled ? 'none' : '';
     let stateChanged = false;
 
     elements.forEach(el => {
@@ -104,6 +114,8 @@
     const root = document.documentElement;
     root.classList.toggle('rr-hide-comments', hideComments);
     root.classList.toggle('rr-hide-shorts', hideShorts);
+    root.classList.toggle('rr-hide-mixes', hideMixes);
+    root.classList.toggle('rr-hide-promos', hidePromos);
     redirectShorts();
   }
 
@@ -141,6 +153,7 @@
   }
 
   function injectButton() {
+    if (!buttonEnabled) return;
     if (document.getElementById('rr-btn')) return;
     if (!location.pathname.startsWith('/watch')) return;
 
@@ -197,7 +210,7 @@
       return;
     }
 
-    if (!document.getElementById('rr-btn') && location.pathname.startsWith('/watch')) {
+    if (buttonEnabled && !document.getElementById('rr-btn') && location.pathname.startsWith('/watch')) {
       clearTimeout(debounceTimer);
       debounceTimer = setTimeout(() => {
         injectButton();
@@ -235,17 +248,26 @@
     if (changes[RRI18n.LANGUAGE_KEY]) RRI18n.init().then(() => updateBtn(cachedHidden));
     if (changes[COMMENTS_HIDDEN_KEY]) hideComments = changes[COMMENTS_HIDDEN_KEY].newValue === true;
     if (changes[SHORTS_HIDDEN_KEY]) hideShorts = changes[SHORTS_HIDDEN_KEY].newValue === true;
-    if (changes[COMMENTS_HIDDEN_KEY] || changes[SHORTS_HIDDEN_KEY]) applyPageFlags();
+    if (changes[MIXES_HIDDEN_KEY]) hideMixes = changes[MIXES_HIDDEN_KEY].newValue === true;
+    if (changes[PROMOS_HIDDEN_KEY]) hidePromos = changes[PROMOS_HIDDEN_KEY].newValue === true;
+    if (changes[COMMENTS_HIDDEN_KEY] || changes[SHORTS_HIDDEN_KEY] || changes[MIXES_HIDDEN_KEY] || changes[PROMOS_HIDDEN_KEY]) applyPageFlags();
+    if (changes[BUTTON_ENABLED_KEY]) {
+      buttonEnabled = changes[BUTTON_ENABLED_KEY].newValue !== false;
+      if (buttonEnabled) injectButton(); else cleanup();
+      applyVisibility(cachedHidden);
+    }
     if (changes[STORAGE_KEY] || changes[BUTTON_TEXT_KEY]) updateBtn(cachedHidden);
   });
 
   function initFlags() {
     if (!isContextValid()) return;
     try {
-      chrome.storage.local.get([COMMENTS_HIDDEN_KEY, SHORTS_HIDDEN_KEY], (r) => {
+      chrome.storage.local.get([COMMENTS_HIDDEN_KEY, SHORTS_HIDDEN_KEY, MIXES_HIDDEN_KEY, PROMOS_HIDDEN_KEY], (r) => {
         if (chrome.runtime.lastError) return;
         hideComments = r[COMMENTS_HIDDEN_KEY] === true;
         hideShorts = r[SHORTS_HIDDEN_KEY] === true;
+        hideMixes = r[MIXES_HIDDEN_KEY] === true;
+        hidePromos = r[PROMOS_HIDDEN_KEY] === true;
         applyPageFlags();
       });
     } catch {}

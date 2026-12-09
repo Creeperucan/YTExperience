@@ -82,5 +82,37 @@
   "settingsLanguage": {
     "message": "Idioma",
     "description": "Language setting label"
+  },
+  "settingsButton": {
+    "message": "Botón de recomendaciones",
+    "description": "Recommendation button setting label"
+  },
+  "settingsButtonDescription": {
+    "message": "Mostrar el botón para ocultar recomendaciones en los vídeos",
+    "description": "Recommendation button setting description"
+  },
+  "settingsMixes": {
+    "message": "Listas Mix",
+    "description": "Mix playlists setting label"
+  },
+  "settingsMixesDescription": {
+    "message": "Quitar las listas Mix recomendadas de la página de inicio",
+    "description": "Mix playlists setting description"
+  },
+  "settingsPromos": {
+    "message": "Promociones de YouTube",
+    "description": "YouTube promotions setting label"
+  },
+  "settingsPromosDescription": {
+    "message": "Ocultar las recomendaciones propias de YouTube, como las ofertas de Premium",
+    "description": "YouTube promotions setting description"
+  },
+  "groupRecommendations": {
+    "message": "Recomendaciones",
+    "description": "Features group heading"
+  },
+  "groupContent": {
+    "message": "Contenido",
+    "description": "Features group heading"
   }
 }

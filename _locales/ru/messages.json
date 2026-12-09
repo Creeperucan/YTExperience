@@ -82,5 +82,37 @@
   "settingsLanguage": {
     "message": "Язык",
     "description": "Language setting label"
+  },
+  "settingsButton": {
+    "message": "Кнопка рекомендаций",
+    "description": "Recommendation button setting label"
+  },
+  "settingsButtonDescription": {
+    "message": "Показывать кнопку скрытия рекомендаций на видео",
+    "description": "Recommendation button setting description"
+  },
+  "settingsMixes": {
+    "message": "Плейлисты Микс",
+    "description": "Mix playlists setting label"
+  },
+  "settingsMixesDescription": {
+    "message": "Убрать рекомендуемые плейлисты Микс с главной страницы",
+    "description": "Mix playlists setting description"
+  },
+  "settingsPromos": {
+    "message": "Промо YouTube",
+    "description": "YouTube promotions setting label"
+  },
+  "settingsPromosDescription": {
+    "message": "Скрыть собственные рекомендации YouTube, например предложения Premium",
+    "description": "YouTube promotions setting description"
+  },
+  "groupRecommendations": {
+    "message": "Рекомендации",
+    "description": "Features group heading"
+  },
+  "groupContent": {
+    "message": "Контент",
+    "description": "Features group heading"
   }
 }

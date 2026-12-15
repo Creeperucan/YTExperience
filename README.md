@@ -1,5 +1,5 @@
 # What Is YTExperience?
-This extension lets you easily change certain settings for YouTube.
+This extension is designed to hide unnecessary, annoying content, or features like Shorts on YouTube.
 
 # Features
 1. While watching a video, you can hide the recommended videos on the right side and choose to show them again. It offers a better experience than "Cinema Mode."

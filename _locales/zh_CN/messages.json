@@ -32,7 +32,7 @@
     "description": "Recommendation button text setting description"
   },
   "settingsComments": {
-    "message": "YouTube 评论",
+    "message": "评论",
     "description": "Comments visibility setting label"
   },
   "settingsCommentsDescription": {
@@ -114,5 +114,13 @@
   "groupContent": {
     "message": "内容",
     "description": "Features group heading"
+  },
+  "settingsOldFont": {
+    "message": "旧字体",
+    "description": "Old font setting label"
+  },
+  "settingsOldFontDescription": {
+    "message": "使用旧版 Roboto 字体，而不是 YouTube 的新字体",
+    "description": "Old font setting description"
   }
 }

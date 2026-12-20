@@ -32,7 +32,7 @@
     "description": "Recommendation button text setting description"
   },
   "settingsComments": {
-    "message": "YouTube comments",
+    "message": "Comments",
     "description": "Comments visibility setting label"
   },
   "settingsCommentsDescription": {
@@ -132,5 +132,13 @@
   "groupContent": {
     "message": "Content",
     "description": "Features group heading"
+  },
+  "settingsOldFont": {
+    "message": "Old Font",
+    "description": "Old font setting label"
+  },
+  "settingsOldFontDescription": {
+    "message": "Use the older Roboto font instead of YouTube's new font",
+    "description": "Old font setting description"
   }
 }

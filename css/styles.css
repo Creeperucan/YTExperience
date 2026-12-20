@@ -103,3 +103,11 @@ html.rr-hide-promos ytd-button-renderer:has(a[href^="/premium"]),
 html.rr-hide-promos yt-button-shape:has(a[href^="/premium"]) {
   display: none !important;
 }
+
+/* Old Font: use the older Roboto font everywhere (captions keep their own font) */
+html.rr-old-font,
+html.rr-old-font *:not(.caption-window):not(.caption-window *),
+html.rr-old-font *::before,
+html.rr-old-font *::after {
+  font-family: Roboto, Arial, sans-serif !important;
+}

@@ -32,7 +32,7 @@
     "description": "Öneri düğmesi metin ayarı açıklaması"
   },
   "settingsComments": {
-    "message": "YouTube yorumları",
+    "message": "Yorumlar",
     "description": "Yorum görünürlüğü ayarı etiketi"
   },
   "settingsCommentsDescription": {
@@ -132,5 +132,13 @@
   "groupContent": {
     "message": "İçerik",
     "description": "Features group heading"
+  },
+  "settingsOldFont": {
+    "message": "Eski Yazı Tipi",
+    "description": "Old font setting label"
+  },
+  "settingsOldFontDescription": {
+    "message": "YouTube'un yeni yazı tipi yerine eski Roboto yazı tipini kullan",
+    "description": "Old font setting description"
   }
 }

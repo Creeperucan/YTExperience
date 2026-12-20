@@ -32,7 +32,7 @@
     "description": "Recommendation button text setting description"
   },
   "settingsComments": {
-    "message": "YouTube टिप्पणियाँ",
+    "message": "टिप्पणियाँ",
     "description": "Comments visibility setting label"
   },
   "settingsCommentsDescription": {
@@ -114,5 +114,13 @@
   "groupContent": {
     "message": "सामग्री",
     "description": "Features group heading"
+  },
+  "settingsOldFont": {
+    "message": "पुराना फ़ॉन्ट",
+    "description": "Old font setting label"
+  },
+  "settingsOldFontDescription": {
+    "message": "YouTube के नए फ़ॉन्ट की जगह पुराना Roboto फ़ॉन्ट इस्तेमाल करें",
+    "description": "Old font setting description"
   }
 }

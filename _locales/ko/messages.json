@@ -32,7 +32,7 @@
     "description": "Recommendation button text setting description"
   },
   "settingsComments": {
-    "message": "YouTube 댓글",
+    "message": "댓글",
     "description": "Comments visibility setting label"
   },
   "settingsCommentsDescription": {
@@ -114,5 +114,13 @@
   "groupContent": {
     "message": "콘텐츠",
     "description": "Features group heading"
+  },
+  "settingsOldFont": {
+    "message": "이전 글꼴",
+    "description": "Old font setting label"
+  },
+  "settingsOldFontDescription": {
+    "message": "YouTube의 새 글꼴 대신 이전 Roboto 글꼴 사용",
+    "description": "Old font setting description"
   }
 }

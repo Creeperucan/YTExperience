@@ -6,6 +6,7 @@
   const MIXES_HIDDEN_KEY = 'rr_hide_mixes';
   const PROMOS_HIDDEN_KEY = 'rr_hide_promos';
   const BUTTON_ENABLED_KEY = 'rr_show_button';
+  const OLD_FONT_KEY = 'rr_old_font';
 
   let observer = null;
   let cachedHidden = false;
@@ -14,6 +15,7 @@
   let hideShorts = false;
   let hideMixes = false;
   let hidePromos = false;
+  let oldFont = false;
   let buttonEnabled = true;
   let debounceTimer = null;
 
@@ -49,7 +51,7 @@
     }
 
     try {
-      chrome.storage.local.get([STORAGE_KEY, BUTTON_TEXT_KEY, COMMENTS_HIDDEN_KEY, SHORTS_HIDDEN_KEY, MIXES_HIDDEN_KEY, PROMOS_HIDDEN_KEY, BUTTON_ENABLED_KEY], (r) => {
+      chrome.storage.local.get([STORAGE_KEY, BUTTON_TEXT_KEY, COMMENTS_HIDDEN_KEY, SHORTS_HIDDEN_KEY, MIXES_HIDDEN_KEY, PROMOS_HIDDEN_KEY, BUTTON_ENABLED_KEY, OLD_FONT_KEY], (r) => {
         if (chrome.runtime.lastError) return;
 
         cachedHidden = !!r[STORAGE_KEY];
@@ -58,6 +60,7 @@
         hideShorts = r[SHORTS_HIDDEN_KEY] === true;
         hideMixes = r[MIXES_HIDDEN_KEY] === true;
         hidePromos = r[PROMOS_HIDDEN_KEY] === true;
+        oldFont = r[OLD_FONT_KEY] === true;
         buttonEnabled = r[BUTTON_ENABLED_KEY] !== false;
         applyPageFlags();
         cb(cachedHidden);
@@ -116,6 +119,7 @@
     root.classList.toggle('rr-hide-shorts', hideShorts);
     root.classList.toggle('rr-hide-mixes', hideMixes);
     root.classList.toggle('rr-hide-promos', hidePromos);
+    root.classList.toggle('rr-old-font', oldFont);
     redirectShorts();
   }
 
@@ -250,7 +254,8 @@
     if (changes[SHORTS_HIDDEN_KEY]) hideShorts = changes[SHORTS_HIDDEN_KEY].newValue === true;
     if (changes[MIXES_HIDDEN_KEY]) hideMixes = changes[MIXES_HIDDEN_KEY].newValue === true;
     if (changes[PROMOS_HIDDEN_KEY]) hidePromos = changes[PROMOS_HIDDEN_KEY].newValue === true;
-    if (changes[COMMENTS_HIDDEN_KEY] || changes[SHORTS_HIDDEN_KEY] || changes[MIXES_HIDDEN_KEY] || changes[PROMOS_HIDDEN_KEY]) applyPageFlags();
+    if (changes[OLD_FONT_KEY]) oldFont = changes[OLD_FONT_KEY].newValue === true;
+    if (changes[COMMENTS_HIDDEN_KEY] || changes[SHORTS_HIDDEN_KEY] || changes[MIXES_HIDDEN_KEY] || changes[PROMOS_HIDDEN_KEY] || changes[OLD_FONT_KEY]) applyPageFlags();
     if (changes[BUTTON_ENABLED_KEY]) {
       buttonEnabled = changes[BUTTON_ENABLED_KEY].newValue !== false;
       if (buttonEnabled) injectButton(); else cleanup();
@@ -262,12 +267,13 @@
   function initFlags() {
     if (!isContextValid()) return;
     try {
-      chrome.storage.local.get([COMMENTS_HIDDEN_KEY, SHORTS_HIDDEN_KEY, MIXES_HIDDEN_KEY, PROMOS_HIDDEN_KEY], (r) => {
+      chrome.storage.local.get([COMMENTS_HIDDEN_KEY, SHORTS_HIDDEN_KEY, MIXES_HIDDEN_KEY, PROMOS_HIDDEN_KEY, OLD_FONT_KEY], (r) => {
         if (chrome.runtime.lastError) return;
         hideComments = r[COMMENTS_HIDDEN_KEY] === true;
         hideShorts = r[SHORTS_HIDDEN_KEY] === true;
         hideMixes = r[MIXES_HIDDEN_KEY] === true;
         hidePromos = r[PROMOS_HIDDEN_KEY] === true;
+        oldFont = r[OLD_FONT_KEY] === true;
         applyPageFlags();
       });
     } catch {}

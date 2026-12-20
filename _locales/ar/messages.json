@@ -32,7 +32,7 @@
     "description": "Recommendation button text setting description"
   },
   "settingsComments": {
-    "message": "تعليقات يوتيوب",
+    "message": "التعليقات",
     "description": "Comments visibility setting label"
   },
   "settingsCommentsDescription": {
@@ -114,5 +114,13 @@
   "groupContent": {
     "message": "المحتوى",
     "description": "Features group heading"
+  },
+  "settingsOldFont": {
+    "message": "الخط القديم",
+    "description": "Old font setting label"
+  },
+  "settingsOldFontDescription": {
+    "message": "استخدام خط Roboto القديم بدلاً من خط يوتيوب الجديد",
+    "description": "Old font setting description"
   }
 }

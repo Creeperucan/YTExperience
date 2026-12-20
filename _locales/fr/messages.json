@@ -32,7 +32,7 @@
     "description": "Recommendation button text setting description"
   },
   "settingsComments": {
-    "message": "Commentaires YouTube",
+    "message": "Commentaires",
     "description": "Comments visibility setting label"
   },
   "settingsCommentsDescription": {
@@ -114,5 +114,13 @@
   "groupContent": {
     "message": "Contenu",
     "description": "Features group heading"
+  },
+  "settingsOldFont": {
+    "message": "Ancienne police",
+    "description": "Old font setting label"
+  },
+  "settingsOldFontDescription": {
+    "message": "Utiliser l'ancienne police Roboto au lieu de la nouvelle police de YouTube",
+    "description": "Old font setting description"
   }
 }

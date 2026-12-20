@@ -5,6 +5,7 @@
   const MIXES_HIDDEN_KEY = 'rr_hide_mixes';
   const PROMOS_HIDDEN_KEY = 'rr_hide_promos';
   const BUTTON_ENABLED_KEY = 'rr_show_button';
+  const OLD_FONT_KEY = 'rr_old_font';
   const THEME_KEY = 'rr_theme';
   const LANGUAGE_KEY = RRI18n.LANGUAGE_KEY;
   const buttonTextInput = document.getElementById('button-text-enabled');
@@ -13,6 +14,7 @@
   const mixesHiddenInput = document.getElementById('mixes-hidden');
   const promosHiddenInput = document.getElementById('promos-hidden');
   const buttonEnabledInput = document.getElementById('button-enabled');
+  const oldFontInput = document.getElementById('old-font');
   const themeOptions = [...document.querySelectorAll('[data-theme-option]')];
   const languageButton = document.getElementById('language-button');
   const languageCurrent = document.getElementById('language-current');
@@ -36,7 +38,8 @@
     mixesHiddenInput.closest('.switch').setAttribute('aria-label', message('settingsMixes', 'Mix playlists'));
     promosHiddenInput.closest('.switch').setAttribute('aria-label', message('settingsPromos', 'YouTube promotions'));
     shortsHiddenInput.closest('.switch').setAttribute('aria-label', message('settingsShorts', 'YouTube Shorts'));
-    commentsHiddenInput.closest('.switch').setAttribute('aria-label', message('settingsComments', 'YouTube comments'));
+    commentsHiddenInput.closest('.switch').setAttribute('aria-label', message('settingsComments', 'Comments'));
+    oldFontInput.closest('.switch').setAttribute('aria-label', message('settingsOldFont', 'Old Font'));
     document.querySelector('.theme-options').setAttribute('aria-label', message('settingsTheme', 'Color theme'));
     languageButton.setAttribute('aria-label', message('settingsLanguage', 'Language'));
     languageMenu.setAttribute('aria-label', message('settingsLanguage', 'Language'));
@@ -80,6 +83,7 @@
     [MIXES_HIDDEN_KEY]: false,
     [PROMOS_HIDDEN_KEY]: false,
     [BUTTON_ENABLED_KEY]: true,
+    [OLD_FONT_KEY]: false,
     [THEME_KEY]: 'light',
     [GROUPS_KEY]: null
   }, preferences => {
@@ -92,6 +96,7 @@
     mixesHiddenInput.checked = preferences[MIXES_HIDDEN_KEY] === true;
     promosHiddenInput.checked = preferences[PROMOS_HIDDEN_KEY] === true;
     buttonEnabledInput.checked = preferences[BUTTON_ENABLED_KEY] !== false;
+    oldFontInput.checked = preferences[OLD_FONT_KEY] === true;
     syncButtonTextState();
     applyTheme(preferences[THEME_KEY]);
   });
@@ -119,6 +124,10 @@
   buttonEnabledInput.addEventListener('change', () => {
     syncButtonTextState();
     chrome.storage.local.set({ [BUTTON_ENABLED_KEY]: buttonEnabledInput.checked });
+  });
+
+  oldFontInput.addEventListener('change', () => {
+    chrome.storage.local.set({ [OLD_FONT_KEY]: oldFontInput.checked });
   });
 
   groups.forEach(group => {
@@ -225,6 +234,10 @@
 
     if (changes[PROMOS_HIDDEN_KEY]) {
       promosHiddenInput.checked = changes[PROMOS_HIDDEN_KEY].newValue === true;
+    }
+
+    if (changes[OLD_FONT_KEY]) {
+      oldFontInput.checked = changes[OLD_FONT_KEY].newValue === true;
     }
 
     if (changes[BUTTON_ENABLED_KEY]) {

@@ -7,6 +7,8 @@ This extension is designed to hide unnecessary, annoying content, or features li
 3. You can close the Shorts completely.
 4. You can hide the recommended “Mix” playlists on the homepage.
 5. You can hide YouTube's own recommendations (Premium recommendations, etc.).
+6. You can use the font that YouTube used to use.
+7. While hovering over the volume icon on a video, you can slide the middle mouse button to increase or decrease the volume by 1%.
 
 ### Extension Menu
 <img width="315" height="580" alt="image" src="https://github.com/user-attachments/assets/f1f5826e-409f-4b54-9b5c-adaa14d82e37" />

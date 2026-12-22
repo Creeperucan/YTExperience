@@ -95,7 +95,6 @@ html.rr-hide-promos ytd-rich-section-renderer:has(ytd-brand-video-singleton-rend
 html.rr-hide-promos ytd-rich-section-renderer:has(ytd-banner-promo-renderer),
 html.rr-hide-promos ytd-rich-section-renderer:has(a[href^="/premium"]),
 html.rr-hide-promos ytd-guide-entry-renderer:has(a[href^="/premium"]),
-html.rr-hide-promos ytd-guide-collapsible-section-entry-renderer:has(a[href^="/premium"]),
 html.rr-hide-promos ytd-mini-guide-entry-renderer:has(a[href^="/premium"]),
 html.rr-hide-promos ytd-topbar-menu-button-renderer:has(a[href^="/premium"]),
 html.rr-hide-promos ytd-compact-link-renderer:has(a[href^="/premium"]),
